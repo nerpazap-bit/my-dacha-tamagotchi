@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182b25">
+  <title>Моя собака — Тамагочи</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+</head>
+<body>
+  <main id="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">🐾</span><div><strong>Моя собака</strong><small>маленький мир большой личности</small></div></div>
+      <div class="status" id="status">Локальная игра</div>
+    </header>
+    <section class="game-wrap" aria-label="Игровой мир">
+      <div id="game"></div>
+      <div class="hint" id="hint" aria-live="polite">Она сама выбирает, чем заняться.</div>
+    </section>
+    <nav class="actions" aria-label="Действия">
+      <button data-action="call">Позвать</button>
+      <button data-action="pet">Погладить</button>
+      <button data-action="play">Поиграть</button>
+      <button data-action="feed">Предложить еду</button>
+    </nav>
+    <footer>Еда и вода всегда есть. Собака не болеет и не может умереть. ❤️</footer>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
