@@ -9,6 +9,12 @@ export function createGame(parent, onHint) {
       this.drawWorld();
       this.createDog();
       this.createBowls();
+      try {
+        const saved = JSON.parse(localStorage.getItem("my-dog-tamagotchi-save") || "null");
+        if (saved && Number.isFinite(saved.x)) this.dog.x = Phaser.Math.Clamp(saved.x, 90, 1110);
+        if (saved && Number.isFinite(saved.zoom)) this.cameras.main.setZoom(Phaser.Math.Clamp(saved.zoom, 0.75, 1.5));
+      } catch { /* Ignore damaged or unavailable local saves. */ }
+      this.time.addEvent({ delay: 2000, loop: true, callback: () => this.saveState() });
       this.cameras.main.setBounds(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
       this.cameras.main.setZoom(1);
       this.input.on("wheel", (_p, _o, _dx, dy) => {
@@ -75,6 +81,16 @@ export function createGame(parent, onHint) {
       this.add.text(910,540,"ВОДА",{fontFamily:"Arial",fontSize:"13px",color:"#fff2d7",stroke:"#3a503b",strokeThickness:3}).setOrigin(.5);
     }
 
+    saveState() {
+      try {
+        localStorage.setItem("my-dog-tamagotchi-save", JSON.stringify({
+          x: this.dog.x,
+          zoom: this.cameras.main.zoom,
+          savedAt: Date.now()
+        }));
+      } catch { /* The game remains playable if storage is unavailable. */ }
+    }
+
     scheduleDecision() {
       this.nextDecision = this.time.now + Phaser.Math.Between(4500, 9000);
     }
@@ -108,7 +124,7 @@ export function createGame(parent, onHint) {
       this.dogShadow.x=this.dog.x+15;
     }
 
-    shutdown() { this.game.events.off("player-action",this.handleAction,this); }
+    shutdown() { this.saveState(); this.game.events.off("player-action",this.handleAction,this); }
   }
 
   return new Phaser.Game({
